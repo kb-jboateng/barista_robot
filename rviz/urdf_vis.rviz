@@ -49,7 +49,7 @@ Visualization Manager:
       Plane Cell Count: 10
       Reference Frame: <Fixed Frame>
       Value: true
-    - Alpha: 1
+    - Alpha: 0.6000000238418579
       Class: rviz_default_plugins/RobotModel
       Collision Enabled: false
       Description File: ""
@@ -67,7 +67,76 @@ Visualization Manager:
         Expand Link Details: false
         Expand Tree: false
         Link Tree Style: Links in Alphabetic Order
+        back_caster_roll_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        back_caster_wheel:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        back_caster_yaw_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
         base_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        cup_holder_tray:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        front_caster_roll_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        front_caster_wheel:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        front_caster_yaw_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        left_back_standoff_rod:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        left_front_standoff_rod:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        left_wheel:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        right_back_standoff_rod:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        right_front_standoff_rod:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        right_wheel:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        robot_base:
           Alpha: 1
           Show Axes: false
           Show Trail: false
@@ -87,13 +156,66 @@ Visualization Manager:
       Frame Timeout: 15
       Frames:
         All Enabled: true
-      Marker Scale: 1
+        back_caster_roll_link:
+          Value: true
+        back_caster_wheel:
+          Value: true
+        back_caster_yaw_link:
+          Value: true
+        base_link:
+          Value: true
+        cup_holder_tray:
+          Value: true
+        front_caster_roll_link:
+          Value: true
+        front_caster_wheel:
+          Value: true
+        front_caster_yaw_link:
+          Value: true
+        left_back_standoff_rod:
+          Value: true
+        left_front_standoff_rod:
+          Value: true
+        left_wheel:
+          Value: true
+        right_back_standoff_rod:
+          Value: true
+        right_front_standoff_rod:
+          Value: true
+        right_wheel:
+          Value: true
+        robot_base:
+          Value: true
+      Marker Scale: 0.4000000059604645
       Name: TF
-      Show Arrows: true
+      Show Arrows: false
       Show Axes: true
-      Show Names: true
+      Show Names: false
       Tree:
-        {}
+        base_link:
+          robot_base:
+            back_caster_yaw_link:
+              back_caster_roll_link:
+                back_caster_wheel:
+                  {}
+            cup_holder_tray:
+              {}
+            front_caster_yaw_link:
+              front_caster_roll_link:
+                front_caster_wheel:
+                  {}
+            left_back_standoff_rod:
+              {}
+            left_front_standoff_rod:
+              {}
+            left_wheel:
+              {}
+            right_back_standoff_rod:
+              {}
+            right_front_standoff_rod:
+              {}
+            right_wheel:
+              {}
       Update Interval: 0
       Value: true
   Enabled: true
@@ -142,7 +264,7 @@ Visualization Manager:
   Views:
     Current:
       Class: rviz_default_plugins/Orbit
-      Distance: 3.1647839546203613
+      Distance: 1.1381654739379883
       Enable Stereo Rendering:
         Stereo Eye Separation: 0.05999999865889549
         Stereo Focal Distance: 1
@@ -157,10 +279,10 @@ Visualization Manager:
       Invert Z Axis: false
       Name: Current View
       Near Clip Distance: 0.009999999776482582
-      Pitch: 0.4953981637954712
+      Pitch: 0.12039902061223984
       Target Frame: <Fixed Frame>
       Value: Orbit (rviz)
-      Yaw: 0.7453980445861816
+      Yaw: 2.646758556365967
     Saved: ~
 Window Geometry:
   Displays:
