@@ -1,19 +1,66 @@
 # Barista Robot Description
 
 ## Links
-| name | geometry_type | color | mass (kg) |
-|------|---------------|-------|-----------|
-| base_link | - | - | - |
-| robot_base | cylinder | blue | 5.0 |
-| left_wheel | cylinder | grey | 0.3 |
-| right_wheel | cylinder | grey | 0.3 |
-| front_caster_wheel | sphere | blue | 0.1 |
-| back_caster_wheel | sphere | blue | 0.1 |
-| left_front_standoff_rod | cylinder | grey | 0.1 |
-| left_back_standoff_rod | cylinder | grey | 0.1 |
-| right_front_standoff_rod | cylinder | grey | 0.1 |
-| right_back_standoff_rod | cylinder | grey | 0.1 |
-| cup_holder_tray | cylinder | blue | 1.0 |
+- name: base_link
+    geometry_type: -
+    color: -
+    mass: -
+- name: robot_base
+    geometry_type: cylinder
+    color: blue
+    mass: 5.0
+- name: left_wheel
+    geometry_type: cylinder
+    color: grey
+    mass: 0.3
+- name: right_wheel
+    geometry_type: cylinder
+    color: grey
+    mass: 0.3
+- name: front_caster_yaw_link
+    geometry_type: cylinder
+    color: white
+    mass: 0.001
+- name: front_caster_roll_link
+    geometry_type: cylinder
+    color: white
+    mass: 0.001
+- name: front_caster_wheel
+    geometry_type: sphere
+    color: blue
+    mass: 0.1
+- name: back_caster_yaw_link
+    geometry_type: cylinder
+    color: white
+    mass: 0.001
+- name: back_caster_roll_link
+    geometry_type: cylinder
+    color: white
+    mass: 0.001
+- name: back_caster_wheel
+    geometry_type: sphere
+    color: blue
+    mass: 0.1
+- name: left_front_standoff_rod
+    geometry_type: cylinder
+    color: grey
+    mass: 0.1
+- name: left_back_standoff_rod
+    geometry_type: cylinder
+    color: grey
+    mass: 0.1
+- name: right_front_standoff_rod
+    geometry_type: cylinder
+    color: grey
+    mass: 0.1
+- name: right_back_standoff_rod
+    geometry_type: cylinder
+    color: grey
+    mass: 0.1
+- name: cup_holder_tray
+    geometry_type: cylinder
+    color: blue
+    mass: 1.0
 
 ## Visual
 Drawing dimensions 356mm and 320mm are diameters, rod 20mm is a diameter.
@@ -38,6 +85,20 @@ Drawing dimensions 356mm and 320mm are diameters, rod 20mm is a diameter.
     geometry: 
         cylinder: l = 20.6mm, r = 35.2mm
     color: grey
+- name: front_caster_yaw_link
+    origin:
+        xyz: 0 0 -0.0176
+        rpy: 0 0 0
+    geometry: 
+        cylinder: l = 35.2mm, r = 5mm
+    color: grey
+- name: front_caster_roll_link
+    origin:
+        xyz: 0 0 0
+        rpy: 0 1.5707 1.5707
+    geometry: 
+        cylinder: l = 1mm, r = 4.5mm
+    color: grey
 - name: front_caster_wheel
     origin:
         xyz: 0 0 0
@@ -45,6 +106,20 @@ Drawing dimensions 356mm and 320mm are diameters, rod 20mm is a diameter.
     geometry: 
         sphere: r = 17.6mm
     color: blue
+- name: back_caster_yaw_link
+    origin:
+        xyz: 0 0 -0.0176
+        rpy: 0 0 0
+    geometry: 
+        cylinder: l = 35.2mm, r = 5mm
+    color: grey
+- name: back_caster_roll_link
+    origin:
+        xyz: 0 0 0
+        rpy: 0 1.5707 1.5707
+    geometry: 
+        cylinder: l = 1mm, r = 4.5mm
+    color: grey
 - name: back_caster_wheel
     origin:
         xyz: 0 0 0
@@ -102,7 +177,7 @@ Drawing dimensions 356mm and 320mm are diameters, rod 20mm is a diameter.
     child: left_wheel
     axis: 0 1 0
     origin:
-        xyz: 0 0.15 -0.0775
+        xyz: 0 0.15 -0.1127
         rpy: 0 0 0
 - name: right_wheel_joint
     type: continuous
@@ -110,49 +185,83 @@ Drawing dimensions 356mm and 320mm are diameters, rod 20mm is a diameter.
     child: right_wheel
     axis: 0 1 0
     origin:
-        xyz: 0 -0.15 -0.0775
+        xyz: 0 -0.15 -0.1127
         rpy: 0 0 0
-- name: front_caster_wheel_joint
-    type: fixed
+- name: front_caster_yaw_joint
+    type: continuous
     parent: robot_base
+    child: front_caster_yaw_link
+    axis: 0 0 1
+    origin:
+        xyz: 0.13 0 -0.0775
+        rpy: 0 0 0
+- name: front_caster_roll_joint
+    type: continuous
+    parent: front_caster_yaw_link
+    child: front_caster_roll_link
+    axis: 1 0 0
+    origin:
+        xyz: 0 0 -0.0528
+        rpy: 0 0 0
+- name: front_caster_pitch_joint
+    type: continuous
+    parent: front_caster_roll_link
     child: front_caster_wheel
+    axis: 0 1 0
     origin:
-        xyz: 0.13 0 -0.0951
+        xyz: 0 0 0
         rpy: 0 0 0
-- name: back_caster_wheel_joint
-    type: fixed
+- name: back_caster_yaw_joint
+    type: continuous
     parent: robot_base
-    child: back_caster_wheel
+    child: back_caster_yaw_link
+    axis: 0 0 1
     origin:
-        xyz: -0.13 0 -0.0951
+        xyz: -0.13 0 -0.0775
+        rpy: 0 0 0
+- name: back_caster_roll_joint
+    type: continuous
+    parent: back_caster_yaw_link
+    child: back_caster_roll_link
+    axis: 1 0 0
+    origin:
+        xyz: 0 0 -0.0528
+        rpy: 0 0 0
+- name: back_caster_pitch_joint
+    type: continuous
+    parent: back_caster_roll_link
+    child: back_caster_wheel
+    axis: 0 1 0
+    origin:
+        xyz: 0 0 0
         rpy: 0 0 0
 - name: left_front_standoff_rod_joint
     type: fixed
     parent: robot_base
     child: left_front_standoff_rod
     origin:
-        xyz: 0.10 0.125 0.1875
+        xyz: 0.05 0.125 0.1875
         rpy: 0 0 0
 - name: left_back_standoff_rod_joint
     type: fixed
     parent: robot_base
     child: left_back_standoff_rod
     origin:
-        xyz: -0.10 0.125 0.1875
+        xyz: -0.05 0.125 0.1875
         rpy: 0 0 0
 - name: right_front_standoff_rod_joint
     type: fixed
     parent: robot_base
     child: right_front_standoff_rod
     origin:
-        xyz: 0.10 -0.125 0.1875
+        xyz: 0.05 -0.125 0.1875
         rpy: 0 0 0
 - name: right_back_standoff_rod_joint
     type: fixed
     parent: robot_base
     child: right_back_standoff_rod
     origin:
-        xyz: -0.10 -0.125 0.1875
+        xyz: -0.05 -0.125 0.1875
         rpy: 0 0 0
 - name: cup_holder_tray_joint
     type: fixed
@@ -197,6 +306,30 @@ Drawing dimensions 356mm and 320mm are diameters, rod 20mm is a diameter.
         ixx: 0.00001239
         iyy: 0.00001239
         izz: 0.00001239
+        ixy: 0.0
+        ixz: 0.0
+        iyz: 0.0
+- name: front / back caster_yaw_link
+    origin:
+        xyz: 0 0 -0.0176
+        rpy: 0 0 0
+    mass: 0.001
+    inertia:
+        ixx: 1.0950e-07
+        iyy: 1.0950e-07
+        izz: 1.25e-08
+        ixy: 0.0
+        ixz: 0.0
+        iyz: 0.0
+- name: front / back caster_roll_link
+    origin:
+        xyz: 0 0 0
+        rpy: 0 1.5707 1.5707
+    mass: 0.001
+    inertia:
+        ixx: 5.1458e-09
+        iyy: 5.1458e-09
+        izz: 1.0125e-08
         ixy: 0.0
         ixz: 0.0
         iyz: 0.0

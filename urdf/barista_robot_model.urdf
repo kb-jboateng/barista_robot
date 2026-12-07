@@ -5,21 +5,450 @@
         <color rgba="0.0 0.0 1.0 1"/>
     </material>
 
+    <material name="grey">
+        <color rgba="0.5 0.5 0.5 1"/>
+    </material>
+
     <material name="white">
-        <color rgba="1.0 1.0 1.0 1"/>
+        <color rgba="1.0 1.0 1.0 1.0"/>
     </material>
 
-    <material name="black">
-        <color rgba="0.0 0.0 0.0 1"/>
-    </material>
+    <link name="base_link"/>
 
-    <link name="base_link">
+    <link name="robot_base">
         <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
-                <cylinder length="0.155" radius="0.356"/>
+                <cylinder length="0.155" radius="0.178"/>
             </geometry>
             <material name="blue"/>
         </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <cylinder length="0.155" radius="0.178"/>
+            </geometry>
+        </collision>
+        <inertial>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <mass value="5.0"/>
+            <inertia ixx="0.049615" ixy="0.0" ixz="0.0" iyy="0.049615" iyz="0.0" izz="0.07921"/>
+        </inertial>
     </link>
+
+    <joint name="robot_base_joint" type="fixed">
+        <parent link="base_link"/>
+        <child link="robot_base"/>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+    </joint>
+
+    <link name="left_wheel">
+        <visual>
+            <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+            <geometry>
+                <cylinder length="0.0206" radius="0.0352"/>
+            </geometry>
+            <material name="grey"/>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+            <geometry>
+                <cylinder length="0.0206" radius="0.0352"/>
+            </geometry>
+        </collision>
+        <inertial>
+            <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+            <mass value="0.3"/>
+            <inertia ixx="0.00010354" ixy="0.0" ixz="0.0" iyy="0.00010354" iyz="0.0" izz="0.00018586"/>
+        </inertial>
+    </link>
+
+    <joint name="left_wheel_joint" type="continuous">
+        <parent link="robot_base"/>
+        <child link="left_wheel"/>
+        <origin xyz="0 0.15 -0.1127" rpy="0 0 0"/>
+        <axis xyz="0 1 0"/>
+    </joint>
+
+    <link name="right_wheel">
+        <visual>
+            <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+            <geometry>
+                <cylinder length="0.0206" radius="0.0352"/>
+            </geometry>
+            <material name="grey"/>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+            <geometry>
+                <cylinder length="0.0206" radius="0.0352"/>
+            </geometry>
+        </collision>
+        <inertial>
+            <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+            <mass value="0.3"/>
+            <inertia ixx="0.00010354" ixy="0.0" ixz="0.0" iyy="0.00010354" iyz="0.0" izz="0.00018586"/>
+        </inertial>
+    </link>
+
+    <joint name="right_wheel_joint" type="continuous">
+        <parent link="robot_base"/>
+        <child link="right_wheel"/>
+        <origin xyz="0 -0.15 -0.1127" rpy="0 0 0"/>
+        <axis xyz="0 1 0"/>
+    </joint>
+
+    <link name="front_caster_yaw_link">
+        <visual>
+            <origin xyz="0 0 -0.0176" rpy="0 0 0"/>
+            <geometry>
+                <cylinder length="0.0352" radius="0.005"/>
+            </geometry>
+            <material name="white"/>
+        </visual>
+        <collision>
+            <origin xyz="0 0 -0.0176" rpy="0 0 0"/>
+            <geometry>
+                <cylinder length="0.0352" radius="0.005"/>
+            </geometry>
+        </collision>
+        <inertial>
+            <origin xyz="0 0 -0.0176" rpy="0 0 0"/>
+            <mass value="0.001"/>
+            <inertia ixx="1.0950e-07" ixy="0.0" ixz="0.0" iyy="1.0950e-07" iyz="0.0" izz="1.25e-08"/>
+        </inertial>
+    </link>
+
+    <joint name="front_caster_yaw_joint" type="continuous">
+        <parent link="robot_base"/>
+        <child link="front_caster_yaw_link"/>
+        <origin xyz="0.13 0 -0.0775" rpy="0 0 0"/>
+        <axis xyz="0 0 1"/>
+        <limit effort="1000.0" velocity="100.0"/>
+        <dynamics damping="0.0" friction="0.1"/>
+    </joint>
+
+    <link name="front_caster_roll_link">
+        <visual>
+            <origin xyz="0 0 0" rpy="0 1.5707 1.5707"/>
+            <geometry>
+                <cylinder length="0.001" radius="0.0045"/>
+            </geometry>
+            <material name="white"/>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 1.5707 1.5707"/>
+            <geometry>
+                <cylinder length="0.001" radius="0.0045"/>
+            </geometry>
+        </collision>
+        <inertial>
+            <origin xyz="0 0 0" rpy="0 1.5707 1.5707"/>
+            <mass value="0.001"/>
+            <inertia ixx="5.1458e-09" ixy="0.0" ixz="0.0" iyy="5.1458e-09" iyz="0.0" izz="1.0125e-08"/>
+        </inertial>
+    </link>
+
+    <joint name="front_caster_roll_joint" type="continuous">
+        <parent link="front_caster_yaw_link"/>
+        <child link="front_caster_roll_link"/>
+        <origin xyz="0 0 -0.0528" rpy="0 0 0"/>
+        <axis xyz="1 0 0"/>
+        <limit effort="1000.0" velocity="100.0"/>
+        <dynamics damping="0.0" friction="0.1"/>
+    </joint>
+
+    <link name="front_caster_wheel">
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <sphere radius="0.0176"/>
+            </geometry>
+            <material name="blue"/>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <sphere radius="0.0176"/>
+            </geometry>
+        </collision>
+        <inertial>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <mass value="0.1"/>
+            <inertia ixx="0.00001239" ixy="0.0" ixz="0.0" iyy="0.00001239" iyz="0.0" izz="0.00001239"/>
+        </inertial>
+    </link>
+
+    <gazebo reference="front_caster_wheel">
+        <collision>
+            <surface>
+                <friction>
+                    <ode>
+                        <mu>0.5</mu>
+                        <mu2>0.5</mu2>
+                    </ode>
+                </friction>
+                <contact>
+                    <ode>
+                        <kp>10000000.0</kp>
+                        <kd>10000000.0</kd>
+                    </ode>
+                </contact>
+            </surface>
+        </collision>
+    </gazebo>
+
+    <joint name="front_caster_pitch_joint" type="continuous">
+        <parent link="front_caster_roll_link"/>
+        <child link="front_caster_wheel"/>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <axis xyz="0 1 0"/>
+        <limit effort="1000.0" velocity="100.0"/>
+        <dynamics damping="0.0" friction="0.1"/>
+    </joint>
+
+    <link name="back_caster_yaw_link">
+        <visual>
+            <origin xyz="0 0 -0.0176" rpy="0 0 0"/>
+            <geometry>
+                <cylinder length="0.0352" radius="0.005"/>
+            </geometry>
+            <material name="white"/>
+        </visual>
+        <collision>
+            <origin xyz="0 0 -0.0176" rpy="0 0 0"/>
+            <geometry>
+                <cylinder length="0.0352" radius="0.005"/>
+            </geometry>
+        </collision>
+        <inertial>
+            <origin xyz="0 0 -0.0176" rpy="0 0 0"/>
+            <mass value="0.001"/>
+            <inertia ixx="1.0950e-07" ixy="0.0" ixz="0.0" iyy="1.0950e-07" iyz="0.0" izz="1.25e-08"/>
+        </inertial>
+    </link>
+
+    <joint name="back_caster_yaw_joint" type="continuous">
+        <parent link="robot_base"/>
+        <child link="back_caster_yaw_link"/>
+        <origin xyz="-0.13 0 -0.0775" rpy="0 0 0"/>
+        <axis xyz="0 0 1"/>
+        <limit effort="1000.0" velocity="100.0"/>
+        <dynamics damping="0.0" friction="0.1"/>
+    </joint>
+
+    <link name="back_caster_roll_link">
+        <visual>
+            <origin xyz="0 0 0" rpy="0 1.5707 1.5707"/>
+            <geometry>
+                <cylinder length="0.001" radius="0.0045"/>
+            </geometry>
+            <material name="white"/>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 1.5707 1.5707"/>
+            <geometry>
+                <cylinder length="0.001" radius="0.0045"/>
+            </geometry>
+        </collision>
+        <inertial>
+            <origin xyz="0 0 0" rpy="0 1.5707 1.5707"/>
+            <mass value="0.001"/>
+            <inertia ixx="5.1458e-09" ixy="0.0" ixz="0.0" iyy="5.1458e-09" iyz="0.0" izz="1.0125e-08"/>
+        </inertial>
+    </link>
+
+    <joint name="back_caster_roll_joint" type="continuous">
+        <parent link="back_caster_yaw_link"/>
+        <child link="back_caster_roll_link"/>
+        <origin xyz="0 0 -0.0528" rpy="0 0 0"/>
+        <axis xyz="1 0 0"/>
+        <limit effort="1000.0" velocity="100.0"/>
+        <dynamics damping="0.0" friction="0.1"/>
+    </joint>
+
+    <link name="back_caster_wheel">
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <sphere radius="0.0176"/>
+            </geometry>
+            <material name="blue"/>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <sphere radius="0.0176"/>
+            </geometry>
+        </collision>
+        <inertial>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <mass value="0.1"/>
+            <inertia ixx="0.00001239" ixy="0.0" ixz="0.0" iyy="0.00001239" iyz="0.0" izz="0.00001239"/>
+        </inertial>
+    </link>
+
+    <gazebo reference="back_caster_wheel">
+        <collision>
+            <surface>
+                <friction>
+                    <ode>
+                        <mu>0.5</mu>
+                        <mu2>0.5</mu2>
+                    </ode>
+                </friction>
+                <contact>
+                    <ode>
+                        <kp>10000000.0</kp>
+                        <kd>10000000.0</kd>
+                    </ode>
+                </contact>
+            </surface>
+        </collision>
+    </gazebo>
+
+    <joint name="back_caster_pitch_joint" type="continuous">
+        <parent link="back_caster_roll_link"/>
+        <child link="back_caster_wheel"/>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <axis xyz="0 1 0"/>
+        <limit effort="1000.0" velocity="100.0"/>
+        <dynamics damping="0.0" friction="0.1"/>
+    </joint>
+
+    <link name="left_front_standoff_rod">
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <cylinder length="0.22" radius="0.01"/>
+            </geometry>
+            <material name="grey"/>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <cylinder length="0.22" radius="0.01"/>
+            </geometry>
+        </collision>
+        <inertial>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <mass value="0.1"/>
+            <inertia ixx="0.00040583" ixy="0.0" ixz="0.0" iyy="0.00040583" iyz="0.0" izz="0.000005"/>
+        </inertial>
+    </link>
+
+    <joint name="left_front_standoff_rod_joint" type="fixed">
+        <parent link="robot_base"/>
+        <child link="left_front_standoff_rod"/>
+        <origin xyz="0.05 0.125 0.1875" rpy="0 0 0"/>
+    </joint>
+
+    <link name="left_back_standoff_rod">
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <cylinder length="0.22" radius="0.01"/>
+            </geometry>
+            <material name="grey"/>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <cylinder length="0.22" radius="0.01"/>
+            </geometry>
+        </collision>
+        <inertial>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <mass value="0.1"/>
+            <inertia ixx="0.00040583" ixy="0.0" ixz="0.0" iyy="0.00040583" iyz="0.0" izz="0.000005"/>
+        </inertial>
+    </link>
+
+    <joint name="left_back_standoff_rod_joint" type="fixed">
+        <parent link="robot_base"/>
+        <child link="left_back_standoff_rod"/>
+        <origin xyz="-0.05 0.125 0.1875" rpy="0 0 0"/>
+    </joint>
+
+    <link name="right_front_standoff_rod">
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <cylinder length="0.22" radius="0.01"/>
+            </geometry>
+            <material name="grey"/>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <cylinder length="0.22" radius="0.01"/>
+            </geometry>
+        </collision>
+        <inertial>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <mass value="0.1"/>
+            <inertia ixx="0.00040583" ixy="0.0" ixz="0.0" iyy="0.00040583" iyz="0.0" izz="0.000005"/>
+        </inertial>
+    </link>
+
+    <joint name="right_front_standoff_rod_joint" type="fixed">
+        <parent link="robot_base"/>
+        <child link="right_front_standoff_rod"/>
+        <origin xyz="0.05 -0.125 0.1875" rpy="0 0 0"/>
+    </joint>
+
+    <link name="right_back_standoff_rod">
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <cylinder length="0.22" radius="0.01"/>
+            </geometry>
+            <material name="grey"/>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <cylinder length="0.22" radius="0.01"/>
+            </geometry>
+        </collision>
+        <inertial>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <mass value="0.1"/>
+            <inertia ixx="0.00040583" ixy="0.0" ixz="0.0" iyy="0.00040583" iyz="0.0" izz="0.000005"/>
+        </inertial>
+    </link>
+
+    <joint name="right_back_standoff_rod_joint" type="fixed">
+        <parent link="robot_base"/>
+        <child link="right_back_standoff_rod"/>
+        <origin xyz="-0.05 -0.125 0.1875" rpy="0 0 0"/>
+    </joint>
+
+    <link name="cup_holder_tray">
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <cylinder length="0.09" radius="0.16"/>
+            </geometry>
+            <material name="blue"/>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <cylinder length="0.09" radius="0.16"/>
+            </geometry>
+        </collision>
+        <inertial>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <mass value="1.0"/>
+            <inertia ixx="0.007075" ixy="0.0" ixz="0.0" iyy="0.007075" iyz="0.0" izz="0.0128"/>
+        </inertial>
+    </link>
+
+    <joint name="cup_holder_tray_joint" type="fixed">
+        <parent link="robot_base"/>
+        <child link="cup_holder_tray"/>
+        <origin xyz="0 0 0.3425" rpy="0 0 0"/>
+    </joint>
 
 </robot>
