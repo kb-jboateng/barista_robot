@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
     
-    <xacro:macro name="caster_wheel" params="prefix parent:=robot_base yaw_joint_xyz:='0 0 0">
+    <xacro:macro name="caster_wheel" params="prefix parent:=robot_base yaw_joint_xyz:='0 0 0'">
         <link name="${prefix}_caster_yaw_link">
             <visual>
                 <origin xyz="0 0 -0.0176" rpy="0 0 0"/>
@@ -110,6 +110,6 @@
             <limit effort="1000.0" velocity="100.0"/>
             <dynamics damping="0.0" friction="0.1"/>
         </joint>
-    </xacro>
+    </xacro:macro>
 
 </robot>

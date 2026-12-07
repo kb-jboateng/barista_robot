@@ -1,5 +1,4 @@
 import os
-import xacro
 
 from ament_index_python.packages import get_package_share_directory, get_package_prefix
 from launch import LaunchDescription
@@ -65,20 +64,6 @@ def generate_launch_description():
             '-r ',  # <-- start unpaused
             PathJoinSubstitution([package_directory, 'worlds', 'empty.world'])
         ]}.items(),
-    )
-
-    # convert XACRO file into URDF
-    xacro_file = os.path.join(package_directory, 'urdf', 'barista_robot_model.urdf.xacro')
-    doc = xacro.parse(open(xacro_file))
-    xacro.process_doc(doc)
-    params = {'robot_description': doc.toxml()}
-
-    robot_state_publisher_node = Node(
-        package='robot_state_publisher',
-        executable='robot_state_publisher',
-        name='robot_state_publisher_node',
-        output="screen",
-        parameters=[params]
     )
 
     # Spawn the Robot #

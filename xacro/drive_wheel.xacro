@@ -5,7 +5,7 @@
     <xacro:property name="wheel_width" value="0.0206"/>
     <xacro:property name="wheel_radius" value="0.0352"/>
     
-    <xacro:macro name="drive_wheel" params="wheel_name parent:=robot_base xyz:='0 0 0">
+    <xacro:macro name="drive_wheel" params="wheel_name parent:=robot_base xyz:='0 0 0'">
         <link name="${wheel_name}">
             <visual>
                 <origin xyz="0 0 0" rpy="1.5708 0 0"/>
@@ -33,6 +33,6 @@
             <origin xyz="${xyz}" rpy="0 0 0"/>
             <axis xyz="0 1 0"/>
         </joint>
-    </xacro>
+    </xacro:macro>
 
 </robot>

@@ -1,8 +1,8 @@
 import os
+import xacro
 
 from ament_index_python.packages import get_package_share_directory, get_package_prefix
 from launch import LaunchDescription
-from launch.substitutions import Command
 from launch_ros.actions import Node, SetParameter
 
 from launch.actions import IncludeLaunchDescription, DeclareLaunchArgument
@@ -13,25 +13,12 @@ from launch.launch_description_sources import PythonLaunchDescriptionSource
 def generate_launch_description():
 
     ####### DATA INPUT ##########
-    urdf_file = 'barista_robot_model.urdf'
-    #xacro_file = "my_box_bot.xacro"
+    xacro_file = "barista_robot_model.urdf.xacro"
     package_description = "barista_robot_description"
 
     ####### DATA INPUT END ##########
     package_directory = get_package_share_directory(package_description)
     gz_sim_pkg = get_package_share_directory("ros_gz_sim")
-
-    robot_desc_path = os.path.join(package_directory, "urdf", urdf_file)
-
-    # Robot State Publisher
-    robot_state_publisher_node = Node(
-        package='robot_state_publisher',
-        executable='robot_state_publisher',
-        name='robot_state_publisher_node',
-        emulate_tty=True,
-        parameters=[{'use_sim_time': True, 'robot_description': Command(['xacro ', robot_desc_path])}],
-        output="screen"
-    )
 
     # RVIZ Configuration
     rviz_config_dir = os.path.join(package_directory, 'rviz', 'urdf_vis.rviz')
@@ -64,6 +51,21 @@ def generate_launch_description():
             '-r ',  # <-- start unpaused
             PathJoinSubstitution([package_directory, 'worlds', 'empty.world'])
         ]}.items(),
+    )
+
+    # convert XACRO file into URDF
+    xacro_file_path = os.path.join(package_directory, 'xacro', xacro_file)
+    doc = xacro.parse(open(xacro_file_path))
+    xacro.process_doc(doc)
+    params = {'robot_description': doc.toxml()}
+
+    # Robot State Publisher
+    robot_state_publisher_node = Node(
+        package='robot_state_publisher',
+        executable='robot_state_publisher',
+        name='robot_state_publisher_node',
+        output="screen",
+        parameters=[params]
     )
 
     # Spawn the Robot #
@@ -115,10 +117,10 @@ def generate_launch_description():
     # create and return launch description object
     return LaunchDescription(
         [            
-            robot_state_publisher_node,
-            rviz_node,
             SetParameter(name="use_sim_time", value=True),
             gz_sim,
+            robot_state_publisher_node,
+            rviz_node,
             declare_spawn_model_name,
             declare_spawn_x,
             declare_spawn_y,
