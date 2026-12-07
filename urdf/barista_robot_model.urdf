@@ -13,6 +13,10 @@
         <color rgba="1.0 1.0 1.0 1.0"/>
     </material>
 
+    <material name="black">
+        <color rgba="0.0 0.0 0.0 1.0"/>
+    </material>
+
     <link name="base_link"/>
 
     <link name="robot_base">
@@ -48,7 +52,7 @@
             <geometry>
                 <cylinder length="0.0206" radius="0.0352"/>
             </geometry>
-            <material name="grey"/>
+            <material name="black"/>
         </visual>
         <collision>
             <origin xyz="0 0 0" rpy="1.5708 0 0"/>
@@ -76,7 +80,7 @@
             <geometry>
                 <cylinder length="0.0206" radius="0.0352"/>
             </geometry>
-            <material name="grey"/>
+            <material name="black"/>
         </visual>
         <collision>
             <origin xyz="0 0 0" rpy="1.5708 0 0"/>
@@ -138,7 +142,7 @@
             <geometry>
                 <cylinder length="0.0352" radius="0.005"/>
             </geometry>
-            <material name="white"/>
+            <material name="black"/>
         </visual>
         <collision>
             <origin xyz="0 0 -0.0176" rpy="0 0 0"/>
@@ -168,7 +172,7 @@
             <geometry>
                 <cylinder length="0.001" radius="0.0045"/>
             </geometry>
-            <material name="white"/>
+            <material name="black"/>
         </visual>
         <collision>
             <origin xyz="0 0 0" rpy="0 1.5707 1.5707"/>
@@ -198,7 +202,7 @@
             <geometry>
                 <sphere radius="0.0176"/>
             </geometry>
-            <material name="blue"/>
+            <material name="black"/>
         </visual>
         <collision>
             <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -247,7 +251,7 @@
             <geometry>
                 <cylinder length="0.0352" radius="0.005"/>
             </geometry>
-            <material name="white"/>
+            <material name="black"/>
         </visual>
         <collision>
             <origin xyz="0 0 -0.0176" rpy="0 0 0"/>
@@ -277,7 +281,7 @@
             <geometry>
                 <cylinder length="0.001" radius="0.0045"/>
             </geometry>
-            <material name="white"/>
+            <material name="black"/>
         </visual>
         <collision>
             <origin xyz="0 0 0" rpy="0 1.5707 1.5707"/>
@@ -307,7 +311,7 @@
             <geometry>
                 <sphere radius="0.0176"/>
             </geometry>
-            <material name="blue"/>
+            <material name="black"/>
         </visual>
         <collision>
             <origin xyz="0 0 0" rpy="0 0 0"/>
