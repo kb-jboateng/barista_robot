@@ -56,7 +56,7 @@ def generate_launch_description():
     # convert XACRO file into URDF
     xacro_file_path = os.path.join(package_directory, 'xacro', xacro_file)
     doc = xacro.parse(open(xacro_file_path))
-    xacro.process_doc(doc)
+    xacro.process_doc(doc, mappings={'include_laser': 'true'})
     params = {'robot_description': doc.toxml()}
 
     # Robot State Publisher
