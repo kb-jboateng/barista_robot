@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <xacro:macro name="cup_holder_tray" params="parent:=robot_base">
+        <link name="cup_holder_tray">
+            <visual>
+                <origin xyz="0 0 0" rpy="0 0 0"/>
+                <geometry>
+                    <cylinder length="0.09" radius="0.16"/>
+                </geometry>
+                <material name="blue"/>
+            </visual>
+            <collision>
+                <origin xyz="0 0 0" rpy="0 0 0"/>
+                <geometry>
+                    <cylinder length="0.09" radius="0.16"/>
+                </geometry>
+            </collision>
+            <inertial>
+                <origin xyz="0 0 0" rpy="0 0 0"/>
+                <mass value="1.0"/>
+                <inertia ixx="0.007075" ixy="0.0" ixz="0.0" iyy="0.007075" iyz="0.0" izz="0.0128"/>
+            </inertial>
+        </link>
+
+        <joint name="cup_holder_tray_joint" type="fixed">
+            <parent link="${parent}"/>
+            <child link="cup_holder_tray"/>
+            <origin xyz="0 0 0.3425" rpy="0 0 0"/>
+        </joint>
+    </xacro:macro>
+
+</robot>
