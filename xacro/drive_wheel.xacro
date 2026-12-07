@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <!-- Properties -->
+    <xacro:property name="wheel_width" value="0.0206"/>
+    <xacro:property name="wheel_radius" value="0.0352"/>
+    
+    <xacro:macro name="drive_wheel" params="wheel_name parent:=robot_base xyz:='0 0 0">
+        <link name="${wheel_name}">
+            <visual>
+                <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+                <geometry>
+                    <cylinder length="${wheel_width}" radius="${wheel_radius}"/>
+                </geometry>
+                <material name="black"/>
+            </visual>
+            <collision>
+                <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+                <geometry>
+                    <cylinder length="${wheel_width}" radius="${wheel_radius}"/>
+                </geometry>
+            </collision>
+            <inertial>
+                <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+                <mass value="0.3"/>
+                <inertia ixx="0.00010354" ixy="0.0" ixz="0.0" iyy="0.00010354" iyz="0.0" izz="0.00018586"/>
+            </inertial>
+        </link>
+
+        <joint name="${wheel_name}_joint" type="continuous">
+            <parent link="${parent}"/>
+            <child link="${wheel_name}"/>
+            <origin xyz="${xyz}" rpy="0 0 0"/>
+            <axis xyz="0 1 0"/>
+        </joint>
+    </xacro>
+
+</robot>
