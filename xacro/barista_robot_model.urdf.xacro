@@ -56,7 +56,7 @@
     <joint name="robot_base_joint" type="fixed">
         <parent link="base_link"/>
         <child link="robot_base"/>
-        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <origin xyz="0 0 0.1479" rpy="0 0 0"/>
     </joint>
 
     <xacro:drive_wheel wheel_name="left_wheel" xyz="0 0.15 -0.1127" />
