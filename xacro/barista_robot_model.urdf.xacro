@@ -3,12 +3,20 @@
 
     <!-- Define arguments -->
     <xacro:arg name="include_laser" default="true"/>
+    <xacro:arg name="robot_name" default="barista_robot"/>
+    <xacro:arg name="robot_color" default="white"/>
 
     <!-- Properties -->
     <xacro:property name="include_laser" value="$(arg include_laser)"/>
+    <xacro:property name="robot_name" value="$(arg robot_name)"/>
+    <xacro:property name="robot_color" value="$(arg robot_color)"/>
 
     <material name="blue">
         <color rgba="0.0 0.0 1.0 1"/>
+    </material>
+
+    <material name="red">
+        <color rgba="1.0 0.0 0.0 1"/>
     </material>
 
     <material name="grey">
@@ -38,7 +46,7 @@
             <geometry>
                 <cylinder length="0.155" radius="0.178"/>
             </geometry>
-            <material name="blue"/>
+            <material name="${robot_color}"/>
         </visual>
         <collision>
             <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -70,17 +78,18 @@
     <xacro:standoff_rod side="right_front" joint_xyz="0.05 -0.125 0.1875" />
     <xacro:standoff_rod side="right_back" joint_xyz="-0.05 -0.125 0.1875" />
 
-    <xacro:cup_holder_tray />
+    <xacro:cup_holder_tray color="${robot_color}" />
+
 
     <xacro:if value="${include_laser}">
-        <xacro:laser_scanner />
+        <xacro:laser_scanner robot_name="${robot_name}" />
     </xacro:if>
 
     <!-- Plugins -->
     <gazebo>
         <plugin filename="gz-sim-joint-state-publisher-system"
                 name="gz::sim::systems::JointStatePublisher">
-            <topic>joint_states</topic>
+            <topic>${robot_name}/joint_states</topic>
             <update_rate>30</update_rate>
             <joint_name>left_wheel_joint</joint_name>
             <joint_name>right_wheel_joint</joint_name>
@@ -102,14 +111,14 @@
             <right_joint>right_wheel_joint</right_joint>
             <wheel_separation>0.30</wheel_separation>
             <wheel_radius>0.0352</wheel_radius>
-            <topic>cmd_vel</topic>
+            <topic>${robot_name}/cmd_vel</topic>
             <publish_odom>true</publish_odom>
             <publish_odom_tf>true</publish_odom_tf>
             <publish_wheel_tf>true</publish_wheel_tf>
-            <odom_topic>odom</odom_topic>
+            <odom_topic>${robot_name}/odom</odom_topic>
             <tf_topic>tf</tf_topic>
-            <frame_id>odom</frame_id>
-            <child_frame_id>base_link</child_frame_id>
+            <frame_id>${robot_name}/odom</frame_id>
+            <child_frame_id>${robot_name}/base_link</child_frame_id>
         </plugin>
     </gazebo>
 

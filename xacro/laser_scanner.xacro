@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
 
-    <xacro:macro name="laser_scanner" params="parent:=robot_base">
+    <xacro:macro name="laser_scanner" params="parent:=robot_base robot_name">
         <link name="laser_scanner">
             <visual>
                 <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -36,18 +36,11 @@
             <origin xyz="0 0 0.03" rpy="0 0 0"/>
         </joint>
 
-        <!-- Enable Sensors in Gazebo Sim -->
-        <gazebo>
-            <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
-                <render_engine>ogre2</render_engine>
-            </plugin>
-        </gazebo>
-
         <!-- Laser Plugin -->
         <gazebo reference="laser_scan_frame">
             <sensor name="laser_scanner" type="gpu_lidar">
-                <topic>scan</topic>
-                <gz_frame_id>laser_scan_frame</gz_frame_id>
+                <topic>${robot_name}/scan</topic>
+                <gz_frame_id>${robot_name}/laser_scan_frame</gz_frame_id>
                 <update_rate>100</update_rate>
                 <always_on>true</always_on>
                 <visualize>true</visualize>
