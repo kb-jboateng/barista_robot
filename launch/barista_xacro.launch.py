@@ -6,8 +6,9 @@ from launch import LaunchDescription
 from launch_ros.actions import Node, SetParameter
 
 from launch.actions import IncludeLaunchDescription, DeclareLaunchArgument
-from launch.substitutions import PathJoinSubstitution, LaunchConfiguration
+from launch.substitutions import Command, PathJoinSubstitution, LaunchConfiguration
 from launch.launch_description_sources import PythonLaunchDescriptionSource
+from launch_ros.parameter_descriptions import ParameterValue
 
 # this is the function launch  system will look for
 def generate_launch_description():
@@ -53,11 +54,14 @@ def generate_launch_description():
         ]}.items(),
     )
 
+    declare_include_laser = DeclareLaunchArgument("include_laser", default_value="true")
+
     # convert XACRO file into URDF
     xacro_file_path = os.path.join(package_directory, 'xacro', xacro_file)
-    doc = xacro.parse(open(xacro_file_path))
-    xacro.process_doc(doc, mappings={'include_laser': 'true'})
-    params = {'robot_description': doc.toxml()}
+    robot_description = ParameterValue(
+        Command(["xacro ", xacro_file_path, " include_laser:=", LaunchConfiguration("include_laser")]),
+        value_type=str)
+    params = {'robot_description': robot_description}
 
     # Robot State Publisher
     robot_state_publisher_node = Node(
@@ -118,6 +122,7 @@ def generate_launch_description():
     return LaunchDescription(
         [            
             SetParameter(name="use_sim_time", value=True),
+            declare_include_laser,
             gz_sim,
             robot_state_publisher_node,
             rviz_node,
