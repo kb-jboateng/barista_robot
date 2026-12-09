@@ -21,7 +21,7 @@ class RobotConfig(TypedDict):
     xacro_file_path: dict
     include_laser: bool
 
-def generate_robot_config(config: RobotConfig) -> Tuple[Node, Node, List[str]]:
+def generate_robot_config(config: RobotConfig) -> Tuple[Node, Node, List[str], Node]:
     robot_name = config['name']
 
     robot_description = ParameterValue(
@@ -66,8 +66,25 @@ def generate_robot_config(config: RobotConfig) -> Tuple[Node, Node, List[str]]:
             "/odom@nav_msgs/msg/Odometry[gz.msgs.Odometry",
             "/scan@sensor_msgs/msg/LaserScan[gz.msgs.LaserScan",
             "/joint_states@sensor_msgs/msg/JointState[gz.msgs.Model"]
+    
+    static_tf_pub = Node(
+        package='tf2_ros',
+        executable='static_transform_publisher',
+        name='static_transform_publisher_' + robot_name + "_odom",
+        output='screen',
+        arguments=[
+            '--x', config["x"],
+            '--y',  config["y"],
+            '--z', '0',
+            '--roll', '0',
+            '--pitch', '0',
+            '--yaw', config["yaw"],
+            '--frame-id', 'cafeteria',
+            '--child-frame-id', f"{robot_name}/odom",
+        ],
+    )
 
-    return robot_state_publisher, spawn_robot, [robot_name + bridge for bridge in bridges]
+    return robot_state_publisher, spawn_robot, [robot_name + bridge for bridge in bridges], static_tf_pub
 
 def generate_launch_description():
 
@@ -80,7 +97,7 @@ def generate_launch_description():
     gz_sim_pkg = get_package_share_directory("ros_gz_sim")
 
     # RVIZ Configuration
-    rviz_config_dir = os.path.join(package_directory, 'rviz', 'urdf_vis.rviz')
+    rviz_config_dir = os.path.join(package_directory, 'rviz', 'two_robots_urdf_vis.rviz')
 
     rviz_node = Node(
             package='rviz2',
@@ -117,7 +134,8 @@ def generate_launch_description():
     # convert XACRO file into URDF
     xacro_file_path = os.path.join(package_directory, 'xacro', xacro_file)
   
-    rsp_robot1, spawn_robot1, robot1_bridges = generate_robot_config({
+    # Rick Robot
+    rsp_robot1, spawn_robot1, robot1_bridges, stfpub_robot1 = generate_robot_config({
         "name": "rick",
         "color": "red",
         "x": "0.0",
@@ -128,7 +146,8 @@ def generate_launch_description():
         "include_laser": LaunchConfiguration("include_laser")
     })
 
-    rsp_robot2, spawn_robot2, robot2_bridges = generate_robot_config({
+    # Morty Robot
+    rsp_robot2, spawn_robot2, robot2_bridges, stfpub_robot2 = generate_robot_config({
         "name": "morty",
         "color": "blue",
         "x": "0.0",
@@ -161,8 +180,10 @@ def generate_launch_description():
             gz_sim,
             rsp_robot1,
             spawn_robot1,
+            stfpub_robot1,
             rsp_robot2,
             spawn_robot2,
+            stfpub_robot2,
             rviz_node,
             gz_bridge
         ]
