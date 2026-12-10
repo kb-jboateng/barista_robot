@@ -1,79 +1,30 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
-    
-    <xacro:macro name="caster_wheel" params="prefix parent:=robot_base yaw_joint_xyz:='0 0 0'">
-        <link name="${prefix}_caster_yaw_link">
-            <visual>
-                <origin xyz="0 0 -0.0176" rpy="0 0 0"/>
-                <geometry>
-                    <cylinder length="0.0352" radius="0.005"/>
-                </geometry>
-                <material name="black"/>
-            </visual>
-            <collision>
-                <origin xyz="0 0 -0.0176" rpy="0 0 0"/>
-                <geometry>
-                    <cylinder length="0.0352" radius="0.005"/>
-                </geometry>
-            </collision>
-            <inertial>
-                <origin xyz="0 0 -0.0176" rpy="0 0 0"/>
-                <mass value="0.001"/>
-                <inertia ixx="1.0950e-07" ixy="0.0" ixz="0.0" iyy="1.0950e-07" iyz="0.0" izz="1.25e-08"/>
-            </inertial>
-        </link>
 
-        <joint name="${prefix}_caster_yaw_joint" type="continuous">
-            <parent link="robot_base"/>
-            <child link="${prefix}_caster_yaw_link"/>
-            <origin xyz="${yaw_joint_xyz}" rpy="0 0 0"/>
-            <axis xyz="0 0 1"/>
-            <limit effort="1000.0" velocity="100.0"/>
-            <dynamics damping="0.0" friction="0.1"/>
-        </joint>
+    <xacro:property name="caster_radius" value="0.0176"/>
+    <xacro:property name="caster_stem_length" value="0.0528"/>
+    <xacro:property name="caster_stem_radius" value="0.005"/>
 
-        <link name="${prefix}_caster_roll_link">
-            <visual>
-                <origin xyz="0 0 0" rpy="0 1.5707 1.5707"/>
-                <geometry>
-                    <cylinder length="0.001" radius="0.0045"/>
-                </geometry>
-                <material name="black"/>
-            </visual>
-            <collision>
-                <origin xyz="0 0 0" rpy="0 1.5707 1.5707"/>
-                <geometry>
-                    <cylinder length="0.001" radius="0.0045"/>
-                </geometry>
-            </collision>
-            <inertial>
-                <origin xyz="0 0 0" rpy="0 1.5707 1.5707"/>
-                <mass value="0.001"/>
-                <inertia ixx="5.1458e-09" ixy="0.0" ixz="0.0" iyy="5.1458e-09" iyz="0.0" izz="1.0125e-08"/>
-            </inertial>
-        </link>
-
-        <joint name="${prefix}_caster_roll_joint" type="continuous">
-            <parent link="${prefix}_caster_yaw_link"/>
-            <child link="${prefix}_caster_roll_link"/>
-            <origin xyz="0 0 -0.0528" rpy="0 0 0"/>
-            <axis xyz="1 0 0"/>
-            <limit effort="1000.0" velocity="100.0"/>
-            <dynamics damping="0.0" friction="0.1"/>
-        </joint>
-
+    <xacro:macro name="caster_wheel" params="prefix parent:=robot_base xyz:='0 0 0'">
         <link name="${prefix}_caster_wheel">
             <visual>
+                <origin xyz="0 0 ${caster_stem_length / 2}" rpy="0 0 0"/>
+                <geometry>
+                    <cylinder length="${caster_stem_length}" radius="${caster_stem_radius}"/>
+                </geometry>
+                <material name="black"/>
+            </visual>
+            <visual>
                 <origin xyz="0 0 0" rpy="0 0 0"/>
                 <geometry>
-                    <sphere radius="0.0176"/>
+                    <sphere radius="${caster_radius}"/>
                 </geometry>
                 <material name="black"/>
             </visual>
             <collision>
                 <origin xyz="0 0 0" rpy="0 0 0"/>
                 <geometry>
-                    <sphere radius="0.0176"/>
+                    <sphere radius="${caster_radius}"/>
                 </geometry>
             </collision>
             <inertial>
@@ -83,33 +34,24 @@
             </inertial>
         </link>
 
+        <joint name="${prefix}_caster_joint" type="fixed">
+            <parent link="${parent}"/>
+            <child link="${prefix}_caster_wheel"/>
+            <origin xyz="${xyz}" rpy="0 0 0"/>
+        </joint>
+
         <gazebo reference="${prefix}_caster_wheel">
             <collision>
                 <surface>
                     <friction>
                         <ode>
-                            <mu>0.5</mu>
-                            <mu2>0.5</mu2>
+                            <mu>0.01</mu>
+                            <mu2>0.0</mu2>
                         </ode>
                     </friction>
-                    <contact>
-                        <ode>
-                            <kp>10000000.0</kp>
-                            <kd>10000000.0</kd>
-                        </ode>
-                    </contact>
                 </surface>
             </collision>
         </gazebo>
-
-        <joint name="${prefix}_caster_pitch_joint" type="continuous">
-            <parent link="${prefix}_caster_roll_link"/>
-            <child link="${prefix}_caster_wheel"/>
-            <origin xyz="0 0 0" rpy="0 0 0"/>
-            <axis xyz="0 1 0"/>
-            <limit effort="1000.0" velocity="100.0"/>
-            <dynamics damping="0.0" friction="0.1"/>
-        </joint>
     </xacro:macro>
 
 </robot>

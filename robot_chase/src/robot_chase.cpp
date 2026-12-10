@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <chrono>
 #include <cmath>
 #include <memory>
@@ -43,14 +44,14 @@ class RobotChase : public rclcpp::Node
             TransformStamped tf;
             try {
                 tf = tf_buffer_->lookupTransform(
-                    chaser_frame_, 
-                    target_frame_, 
+                    chaser_frame_,
+                    target_frame_,
                     tf2::TimePointZero);
             } catch (const tf2::TransformException &e) {
                 RCLCPP_WARN(this->get_logger(), "Could not transform: %s", e.what());
                 return;
             }
-            
+
             // how far the target is ahead
             const double dx = tf.transform.translation.x;
             // how far the target is to the side
@@ -60,7 +61,7 @@ class RobotChase : public rclcpp::Node
             const double error_yaw = std::atan2(dy, dx);
 
             const double kp_yaw = 0.75;
-            const double kp_distance = 0.5;
+            const double kp_distance = 1.0;
             const double position_tolerance = 0.5;
 
             double linear = 0.0;
@@ -68,7 +69,7 @@ class RobotChase : public rclcpp::Node
 
             if (error_distance > position_tolerance) {
                 angular = kp_yaw * error_yaw;
-                linear = std::abs(error_yaw) > 0.5 ? 0.0 : kp_distance * error_distance;
+                linear = kp_distance * error_distance * std::max(0.0, std::cos(error_yaw));
             }
 
             publish_velocity(linear, angular);

@@ -8,6 +8,7 @@ def generate_launch_description():
         package='robot_chase',
         executable='robot_chase_executable',
         arguments=[],
+        parameters=[{'use_sim_time': True}],
         output='screen',
     )
 

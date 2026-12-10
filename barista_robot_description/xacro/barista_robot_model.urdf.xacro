@@ -70,8 +70,8 @@
     <xacro:drive_wheel wheel_name="left_wheel" xyz="0 0.15 -0.1127" />
     <xacro:drive_wheel wheel_name="right_wheel" xyz="0 -0.15 -0.1127" />
 
-    <xacro:caster_wheel prefix="front" yaw_joint_xyz="0.13 0 -0.0775" />
-    <xacro:caster_wheel prefix="back" yaw_joint_xyz="-0.13 0 -0.0775" />
+    <xacro:caster_wheel prefix="front" xyz="0.13 0 -0.1303" />
+    <xacro:caster_wheel prefix="back" xyz="-0.13 0 -0.1303" />
 
     <xacro:standoff_rod side="left_front" joint_xyz="0.05 0.125 0.1875" />
     <xacro:standoff_rod side="left_back" joint_xyz="-0.05 0.125 0.1875" />
@@ -79,7 +79,6 @@
     <xacro:standoff_rod side="right_back" joint_xyz="-0.05 -0.125 0.1875" />
 
     <xacro:cup_holder_tray color="${robot_color}" />
-
 
     <xacro:if value="${include_laser}">
         <xacro:laser_scanner robot_name="${robot_name}" />
@@ -93,12 +92,6 @@
             <update_rate>30</update_rate>
             <joint_name>left_wheel_joint</joint_name>
             <joint_name>right_wheel_joint</joint_name>
-            <joint_name>front_caster_yaw_joint</joint_name>
-            <joint_name>back_caster_yaw_joint</joint_name>
-            <joint_name>front_caster_roll_joint</joint_name>
-            <joint_name>back_caster_roll_joint</joint_name>
-            <joint_name>front_caster_pitch_joint</joint_name>
-            <joint_name>back_caster_pitch_joint</joint_name>
         </plugin>
     </gazebo>
 
@@ -112,13 +105,24 @@
             <wheel_separation>0.30</wheel_separation>
             <wheel_radius>0.0352</wheel_radius>
             <topic>${robot_name}/cmd_vel</topic>
-            <publish_odom>true</publish_odom>
-            <publish_odom_tf>true</publish_odom_tf>
-            <publish_wheel_tf>true</publish_wheel_tf>
-            <odom_topic>${robot_name}/odom</odom_topic>
-            <tf_topic>tf</tf_topic>
             <frame_id>${robot_name}/odom</frame_id>
             <child_frame_id>${robot_name}/base_link</child_frame_id>
+        </plugin>
+    </gazebo>
+
+    <!-- Ground Truth Odometry -->
+    <gazebo>
+        <plugin
+            filename="gz-sim-odometry-publisher-system"
+            name="gz::sim::systems::OdometryPublisher">
+
+            <odom_frame>${robot_name}/odom</odom_frame>
+            <robot_base_frame>${robot_name}/base_link</robot_base_frame>
+            <odom_publish_frequency>50</odom_publish_frequency>
+            <odom_topic>${robot_name}/odom</odom_topic>
+            <tf_topic>tf</tf_topic>
+            <dimensions>2</dimensions>
+            <gaussian_noise>0</gaussian_noise>
         </plugin>
     </gazebo>
 
