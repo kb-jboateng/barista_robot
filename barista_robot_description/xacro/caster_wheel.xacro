@@ -41,16 +41,8 @@
         </joint>
 
         <gazebo reference="${prefix}_caster_wheel">
-            <collision>
-                <surface>
-                    <friction>
-                        <ode>
-                            <mu>0.01</mu>
-                            <mu2>0.0</mu2>
-                        </ode>
-                    </friction>
-                </surface>
-            </collision>
+            <mu>0.0</mu>
+            <mu2>0.0</mu2>
         </gazebo>
     </xacro:macro>
 

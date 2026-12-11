@@ -49,6 +49,7 @@ class RobotChase : public rclcpp::Node
                     tf2::TimePointZero);
             } catch (const tf2::TransformException &e) {
                 RCLCPP_WARN(this->get_logger(), "Could not transform: %s", e.what());
+                publish_velocity(0.0, 0.0);
                 return;
             }
 
@@ -61,13 +62,13 @@ class RobotChase : public rclcpp::Node
             const double error_yaw = std::atan2(dy, dx);
 
             const double kp_yaw = 0.75;
-            const double kp_distance = 1.0;
-            const double position_tolerance = 0.5;
+            const double kp_distance = 1.25;
+            const double follow_distance = 0.5;
 
             double linear = 0.0;
             double angular = 0.0;
 
-            if (error_distance > position_tolerance) {
+            if (error_distance > follow_distance) {
                 angular = kp_yaw * error_yaw;
                 linear = kp_distance * error_distance * std::max(0.0, std::cos(error_yaw));
             }
@@ -87,7 +88,8 @@ class RobotChase : public rclcpp::Node
 int main(int argc, char **argv)
 {
     rclcpp::init(argc, argv);
-    rclcpp::spin(std::make_shared<RobotChase>());
+    auto node = std::make_shared<RobotChase>();
+    rclcpp::spin(node);
     rclcpp::shutdown();
     return 0;
 }
