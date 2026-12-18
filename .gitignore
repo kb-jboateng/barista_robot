@@ -1,1 +1,5 @@
 barista_robot_drawing.png
+build/
+install/
+log/
+.cache/
