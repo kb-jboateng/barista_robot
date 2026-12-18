@@ -6,7 +6,7 @@ def generate_launch_description():
     # Nodes
     chase_node = launch_ros.actions.Node(
         package='robot_chase',
-        executable='robot_chase_executable',
+        executable='robot_chase',
         arguments=[],
         parameters=[{'use_sim_time': True}],
         output='screen',

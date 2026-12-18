@@ -13,9 +13,9 @@ find_package(tf2_ros REQUIRED)
 find_package(nav_msgs REQUIRED)
 find_package(geometry_msgs REQUIRED)
 
-add_executable(robot_chase_executable src/robot_chase.cpp)
+add_executable(robot_chase src/robot_chase.cpp)
 
-ament_target_dependencies(robot_chase_executable 
+ament_target_dependencies(robot_chase 
 	rclcpp
 	tf2
 	tf2_ros
@@ -24,7 +24,7 @@ ament_target_dependencies(robot_chase_executable
 
 # Install executables
 install(TARGETS
-	robot_chase_executable
+	robot_chase
 	DESTINATION lib/${PROJECT_NAME})
 
 # Install launch files
